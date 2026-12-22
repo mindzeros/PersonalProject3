@@ -7,4 +7,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="LiteNetLib" Version="2.1.5" />
+    <PackageReference Include="MessagePack" Version="4.1.2" />
+  </ItemGroup>
+
 </Project>
