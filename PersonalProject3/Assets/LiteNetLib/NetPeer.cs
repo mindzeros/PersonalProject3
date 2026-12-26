@@ -16,7 +16,7 @@ namespace LiteNetLib
 
         protected override int ChannelsCount => ((NetManager)NetManager).ChannelsCount;
 
-        internal NetPeer(NetManager netManager, IPEndPoint remoteEndPoint, int id) : base(netManager, remoteEndPoint, id)
+        public NetPeer(NetManager netManager, IPEndPoint remoteEndPoint, int id) : base(netManager, remoteEndPoint, id)
         {
 
         }
