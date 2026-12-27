@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace CoreLib
 {
@@ -18,7 +19,7 @@ namespace CoreLib
             {
                 T before = _value;
                 _value = value;
-                if ((before == null && value != null) && !before.Equals(_value))
+                if (!EqualityComparer<T>.Default.Equals(before, _value))
                 {
                     OnValueChanged?.Invoke(before, _value);
                 }

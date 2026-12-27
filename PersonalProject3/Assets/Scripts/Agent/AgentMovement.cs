@@ -7,6 +7,8 @@ namespace Agent
     {
         private float _timeAir;
         private Vector2 _moveDir;
+        private float _jumpRequestedUntil = float.NegativeInfinity;
+        private const float JumpBufferSeconds = 0.1f;
 
         [Header("Settings")]
         [SerializeField] private float speed;
@@ -23,6 +25,11 @@ namespace Agent
             if (rbCompo != null)
             {
                 rbCompo.linearVelocityX = _moveDir.x * speed;
+                if (Time.time <= _jumpRequestedUntil && detectArea.IsDetected.Value)
+                {
+                    rbCompo.AddForceY(jumpForce, ForceMode2D.Impulse);
+                    _jumpRequestedUntil = float.NegativeInfinity;
+                }
             }
 
             AddGravityToRb();
@@ -37,14 +44,12 @@ namespace Agent
         public void Jump()
         {
             if (rbCompo == null) return;
-
-            if (detectArea.IsDetected.Value)
-                rbCompo.AddForceY(jumpForce, ForceMode2D.Impulse);
+            _jumpRequestedUntil = Time.time + JumpBufferSeconds;
         }
 
         private void AddGravityToRb()
         {
-            _timeAir = detectArea.IsDetected.Value ? 10 : _timeAir += Time.fixedDeltaTime;
+            _timeAir = detectArea.IsDetected.Value ? 0f : _timeAir + Time.fixedDeltaTime;
         }
 
         private void ApplyVelocity()

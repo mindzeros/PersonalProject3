@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Server
 {
-    public class DummyClient : MonoBehaviour
+    public class Client : MonoBehaviour
     {
         private PositionPacketHandler _positionHandler;
         private PlayerSpawnPacketHandler _playerSpawnHandler;
@@ -12,16 +12,17 @@ namespace Server
 
         [SerializeField] private ClientPlayerManager playerManager;
 
-        public NetManager Client { get; private set; }
-        public EventBasedNetListener Listener { get; private set; }
         public int MyPlayerId { get; private set; } = -1;
+        public NetManager NetManager { get; private set; }
+        public EventBasedNetListener Listener { get; private set; }
+        public NetPeer ServerPeer { get; private set; }
 
         [field: SerializeField] public GameObject PlayerPrefab { get; private set; }
 
         private void Awake()
         {
             Listener = new EventBasedNetListener();
-            Client = new NetManager(Listener);
+            NetManager = new NetManager(Listener);
             _positionHandler = new PositionPacketHandler(playerManager);
             _playerSpawnHandler = new PlayerSpawnPacketHandler(playerManager, this);
             _playerDespawnHandler = new PlayerDespawnPacketHandler(playerManager);
@@ -79,34 +80,40 @@ namespace Server
 
             Listener.PeerConnectedEvent += peer =>
             {
+                ServerPeer = peer;
                 Debug.Log("서버 접속 성공");
             };
 
             Listener.PeerDisconnectedEvent += (peer, info) =>
             {
+                if (ServerPeer == peer)
+                {
+                    ServerPeer = null;
+                    MyPlayerId = -1;
+                }
                 Debug.Log("서버 연결 종료");
             };
         }
 
         private void Start()
         {
-            Client.Start();
+            NetManager.Start();
             Connect();
         }
 
         private void Connect()
         {
-            Client.Connect("127.0.0.1", 9050, "SomeConnectionKey");
+            NetManager.Connect("127.0.0.1", 9050, "SomeConnectionKey");
         }
 
         private void Update()
         {
-            Client.PollEvents();
+            NetManager.PollEvents();
         }
 
         private void OnDestroy()
         {
-            Client?.Stop();
+            NetManager?.Stop();
         }
     }
 }

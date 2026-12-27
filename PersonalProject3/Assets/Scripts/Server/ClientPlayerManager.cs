@@ -1,5 +1,4 @@
 ﻿using Player;
-using Server.Packet;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -22,15 +21,6 @@ namespace Server
                 Destroy(player.gameObject);
                 _players.Remove(playerId);
             }
-        }
-
-        public void UpdatePosition(PositionPacket packet)
-        {
-            if (!_players.TryGetValue(packet.PlayerId, out var player))
-                return;
-
-            player.transform.position =
-                new Vector3(packet.X, packet.Y, packet.Z);
         }
     }
 }

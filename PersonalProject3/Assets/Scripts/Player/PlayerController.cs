@@ -10,16 +10,14 @@ namespace Player
 {
     public class PlayerController : MonoBehaviour, IServerSender
     {
-        public NetPeer _peer;
+        private bool _initalized;
+        private Client _client;
         private CancellationTokenSource _cts;
-        private DummyClient _client;
 
         public bool IsLocalPlayer { get; private set; }
         
         [field: SerializeField] public AgentReader InputReader { get; private set; }
         [field: SerializeField] public AgentMovement MoveCompo { get; private set; }
-
-        private bool _initalized;
 
         private void Start()
         {
@@ -33,8 +31,7 @@ namespace Player
 
             _initalized = true;
 
-            _client = FindAnyObjectByType<DummyClient>();
-            _client.Listener.PeerConnectedEvent += OnPeerConnected;
+            _client = FindAnyObjectByType<Client>();
 
             _cts = new CancellationTokenSource();
             SendPacketRoutine(_cts.Token).Forget();
@@ -52,9 +49,6 @@ namespace Player
 
                 _initalized = false;
             }
-
-            if (_client != null && _client.Listener != null)
-                _client.Listener.PeerConnectedEvent -= OnPeerConnected;
         }
 
         public void SetLocalPlayer(bool isLocal)
@@ -62,24 +56,17 @@ namespace Player
             IsLocalPlayer = isLocal;
         }
 
-        private void OnPeerConnected(NetPeer peer)
-        {
-            _peer = peer;
-        }
-
         public void OnSend()
         {
-            if (_peer == null)
-                return;
-
-            if (_peer.ConnectionState != ConnectionState.Connected)
+            NetPeer peer = _client != null ? _client.ServerPeer : null;
+            if (peer == null || peer.ConnectionState != ConnectionState.Connected || _client.MyPlayerId < 0)
                 return;
 
             PacketSender.Send(
-                _peer,
+                peer,
                 new PositionPacket
                 {
-                    PlayerId = 0,
+                    PlayerId = _client.MyPlayerId,
                     X = transform.position.x,
                     Y = transform.position.y,
                     Z = transform.position.z

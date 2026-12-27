@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e77aa576e89c99245b9540ab2e1a5648, type: 3}
+  m_Name: Kar98k
+  m_EditorClassIdentifier: Assembly-CSharp::Combat.WeaponSO
+  weaponId: 1
+  weaponName: Kar98k
+  weaponSprite: {fileID: -4440242183763085551, guid: 2d4d2979217a6d84489369261a6a2b12, type: 3}
+  damage: 90
+  ammo: 6
+  attackDelay: 2
+  reloadDelay: 4

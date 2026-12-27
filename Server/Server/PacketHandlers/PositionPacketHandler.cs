@@ -18,6 +18,8 @@ namespace Server
             if (!_playerManager.PlayerDict.TryGetValue(data.PlayerId, out var target))
                 return;
 
+            target.SetPosition(data.X, data.Y, data.Z);
+
             PositionPacket packet = new PositionPacket
             {
                 PlayerId = target.PlayerId,
@@ -25,7 +27,7 @@ namespace Server
                 Y = target.Position.Y,
                 Z = target.Position.Z
             };
-            target.SetPosition(data.X, data.Y, data.Z);
+
             _broadcaster.Broadcast(peer, packet, PacketId.Position, DeliveryMethod.Unreliable);
 
             Console.WriteLine($"Player {target.PlayerId} : " + $"X={data.X}, Y={data.Y}, Z={data.Z}");

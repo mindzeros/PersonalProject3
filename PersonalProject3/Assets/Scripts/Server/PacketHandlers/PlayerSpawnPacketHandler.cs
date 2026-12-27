@@ -7,10 +7,10 @@ namespace Server
 {
     public class PlayerSpawnPacketHandler : IServerReciver<PlayerSpawnPacket>
     {
-        private DummyClient _client;
+        private Client _client;
         private ClientPlayerManager _playerDict;
 
-        public PlayerSpawnPacketHandler(ClientPlayerManager playerDict, DummyClient client)
+        public PlayerSpawnPacketHandler(ClientPlayerManager playerDict, Client client)
         {
             _client = client;
             _playerDict = playerDict;

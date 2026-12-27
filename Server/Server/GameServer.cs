@@ -162,11 +162,11 @@ namespace Server
         {
             if (!_server.Start(9050))
             {
-                Console.WriteLine("서버 시작 실패!");
+                Console.WriteLine("서버 연결 실패");
                 return;
             }
 
-            Console.WriteLine("서버 시작 완료!");
+            Console.WriteLine("서버 연결 성공");
         }
 
         public void Update()

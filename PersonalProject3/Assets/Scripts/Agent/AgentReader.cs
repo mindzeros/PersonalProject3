@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 namespace Agent
 {
-    [CreateAssetMenu(fileName = "InputReader", menuName = "SO/InputReader")]
+    [CreateAssetMenu(fileName = "InputReader", menuName = "SO/Input/InputReader")]
     public class AgentReader : ScriptableObject, Controls.IPlayerActions
     {
         private Controls _controls;
