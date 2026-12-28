@@ -17,5 +17,7 @@ MonoBehaviour:
   weaponSprite: {fileID: -3270748789923928055, guid: b3c59c499b6971843b54ac9614ae6dab, type: 3}
   damage: 20
   ammo: 30
+  swapDelay: 0
   attackDelay: 0.2
   reloadDelay: 3
+  bulletPrefab: {fileID: 5929412931117128900, guid: 3e4a5949fde9e6e479713896570a11fe, type: 3}
