@@ -18,6 +18,7 @@ namespace Server
             if (!_playerManager.PlayerDict.TryGetValue(data.PlayerId, out var target))
                 return;
 
+            if (target.IsLocalPlayer) return;
             target.transform.position = new Vector3(data.X, data.Y, data.Z);
         }
     }

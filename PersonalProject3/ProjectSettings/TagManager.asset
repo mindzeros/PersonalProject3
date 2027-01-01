@@ -38,8 +38,23 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Background
+    uniqueID: 472204867
+    locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Block
+    uniqueID: 1505174235
+    locked: 0
+  - name: Agent
+    uniqueID: 4007639211
+    locked: 0
+  - name: Weapon
+    uniqueID: 3712965947
+    locked: 0
+  - name: Projectile
+    uniqueID: 721201395
     locked: 0
   m_RenderingLayers:
   - Default

@@ -12,12 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e77aa576e89c99245b9540ab2e1a5648, type: 3}
   m_Name: AK-47
   m_EditorClassIdentifier: Assembly-CSharp::Combat.WeaponSO
-  weaponId: 0
   weaponName: AK-47
   weaponSprite: {fileID: -3270748789923928055, guid: b3c59c499b6971843b54ac9614ae6dab, type: 3}
+  shootType: 1
+  attackType: 1
+  firePos: {x: 0.809, y: 0, z: 0}
   damage: 20
+  attackLength: 1000
   ammo: 30
-  swapDelay: 0
+  reserveAmmo: 60
+  maxAmmo: 30
+  velocity: 0
+  swapDelay: 0.5
   attackDelay: 0.2
   reloadDelay: 3
-  bulletPrefab: {fileID: 5929412931117128900, guid: 3e4a5949fde9e6e479713896570a11fe, type: 3}
+  bulletPrefab: {fileID: 0}

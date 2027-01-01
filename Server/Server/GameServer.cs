@@ -1,19 +1,16 @@
-﻿using LiteNetLib;
+using LiteNetLib;
 using Server.Packet;
 
 namespace Server
 {
     public class GameServer
     {
+        private readonly PacketDispatcher _dispatcher = new PacketDispatcher();
         private NetManager _server;
         private EventBasedNetListener _listener;
         private PlayerManager _playerManager;
         private PacketBroadcaster _broadcaster;
         private readonly Dictionary<NetPeer, ClientSession> _sessions = new();
-        private PositionPacketHandler _positionHandler;
-        private PlayerSpawnPacketHandler _playerSpawnHandler;
-        private PlayerDespawnPacketHandler _playerDespawnHandler;
-
         public IReadOnlyDictionary<NetPeer, ClientSession> Sessions => _sessions;
 
         public void Init()
@@ -23,9 +20,7 @@ namespace Server
             _broadcaster = new PacketBroadcaster(this);
             _playerManager = new PlayerManager();
 
-            _positionHandler = new PositionPacketHandler(_playerManager, _broadcaster);
-            _playerSpawnHandler = new PlayerSpawnPacketHandler(_playerManager, _broadcaster);
-            _playerDespawnHandler = new PlayerDespawnPacketHandler(_playerManager, _broadcaster);
+            ServerPacketRoutes.Register(_dispatcher, _playerManager, _broadcaster);
 
             // 접속 요청
             _listener.ConnectionRequestEvent += request =>
@@ -41,24 +36,8 @@ namespace Server
             {
                 try
                 {
-                    PacketId packetId = (PacketId)reader.GetByte();
-
-                    switch (packetId)
-                    {
-                        case PacketId.Position:
-                            {
-                                PositionPacket packet = new PositionPacket
-                                {
-                                    PlayerId = reader.GetInt(),
-                                    X = reader.GetFloat(),
-                                    Y = reader.GetFloat(),
-                                    Z = reader.GetFloat()
-                                };
-                                _positionHandler.OnRecv(peer, packet);
-                                
-                                break;
-                            }
-                    }
+                    if (!_dispatcher.Dispatch(peer, reader))
+                        Console.WriteLine("등록되지 않은 패킷을 받았습니다.");
                 }
                 catch (Exception e)
                 {
@@ -104,6 +83,18 @@ namespace Server
                     PacketId.PlayerSpawn,
                     DeliveryMethod.ReliableOrdered
                 );
+            }
+
+            foreach (var session in _sessions.Values)
+            {
+                if (session.Player.PlayerId == newPlayer.PlayerId)
+                    continue;
+
+                PacketSender.Send(peer, session.Player.Visual,
+                    PacketId.Visual, DeliveryMethod.ReliableOrdered);
+
+                PacketSender.Send(peer, session.Player.HealthSystem,
+                    PacketId.PlayerHealth, DeliveryMethod.ReliableOrdered);
             }
 
             _broadcaster.Broadcast( // 이미 있는 클라에 새로 온 클라 정보 넘기기

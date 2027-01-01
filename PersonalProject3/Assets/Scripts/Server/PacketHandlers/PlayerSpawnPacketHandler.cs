@@ -2,6 +2,7 @@
 using Player;
 using Server.Packet;
 using UnityEngine;
+using UI;
 
 namespace Server
 {
@@ -22,7 +23,10 @@ namespace Server
                 return;
 
             PlayerController player = GameObject.Instantiate(_client.PlayerPrefab, new Vector3(data.X, data.Y, data.Z), Quaternion.identity).GetComponent<PlayerController>();
-            player.SetLocalPlayer(data.IsLocalPlayer);
+            player.HealthCompo.UseServerHealth();
+            player.InitializeIdentity(data.PlayerId, data.IsLocalPlayer);
+            foreach (AgentHealthBarUI bar in player.GetComponentsInChildren<AgentHealthBarUI>(true))
+                bar.Bind(player.HealthCompo);
             _playerDict.AddPlayer(data.PlayerId, player);
         }
     }

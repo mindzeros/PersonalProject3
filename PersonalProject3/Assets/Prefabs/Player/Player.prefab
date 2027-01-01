@@ -10,6 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 7545514066412914345}
   - component: {fileID: 3356388429868122052}
+  - component: {fileID: 703470702203646943}
+  - component: {fileID: 5374192534790675677}
+  - component: {fileID: 4998470444001509234}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -77,11 +80,11 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -287328085
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: -2311659948842064771, guid: 504146c569d1dd04ab364a4c704d2a79, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -92,6 +95,56 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!95 &703470702203646943
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2673015546939954894}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: fcd6b9541d3bc0742bdaea9120b81892, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5374192534790675677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2673015546939954894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97094e2e3d2f928438709b40a1d3392f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerRenderer
+  isX: 1
+  isY: 0
+  pivotTrm: {fileID: 3584860315101798489}
+  scaleTarget: {fileID: 7545514066412914345}
+--- !u!114 &4998470444001509234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2673015546939954894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f798548e61b337479c19f2cf354e648, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Agent.AgentAnimator
 --- !u!1 &3065370288922037759
 GameObject:
   m_ObjectHideFlags: 0
@@ -143,51 +196,6 @@ MonoBehaviour:
   gravityDelay: 0.4
   rbCompo: {fileID: 2847220574955128573}
   detectArea: {fileID: 1527090232445812020}
---- !u!1 &3407471415007127683
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 7798650464003701859}
-  - component: {fileID: 8204520926085633563}
-  m_Layer: 3
-  m_Name: HealthSystem
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &7798650464003701859
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3407471415007127683}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 3584860315101798489}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8204520926085633563
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3407471415007127683}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bff17d06063f4f041948fcb6396a2ddd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::System.HealthSystem
-  defualtHealth: 100
 --- !u!1 &6466693055121798810
 GameObject:
   m_ObjectHideFlags: 0
@@ -291,6 +299,7 @@ GameObject:
   - component: {fileID: 2847220574955128573}
   - component: {fileID: 6469538701559796516}
   - component: {fileID: 4198221973304895679}
+  - component: {fileID: 828017429998093605}
   m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
@@ -313,7 +322,6 @@ Transform:
   m_Children:
   - {fileID: 7545514066412914345}
   - {fileID: 7273144344931405433}
-  - {fileID: 7798650464003701859}
   - {fileID: 8243116037937584661}
   - {fileID: 6043015505440224639}
   m_Father: {fileID: 0}
@@ -403,8 +411,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7221848a2ef059438de234da256b589, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.Player
+  detectGrounder: {fileID: 1527090232445812020}
+  visualPivot: {fileID: 6043015505440224639}
+  visualCatalog: {fileID: 11400000, guid: e6d91b7d524283e45964eaf048a8002a, type: 2}
+  <RbCompo>k__BackingField: {fileID: 2847220574955128573}
   <InputReader>k__BackingField: {fileID: 11400000, guid: 8e1d6e2322339c14a83e0058db82229a, type: 2}
   <MoveCompo>k__BackingField: {fileID: 5666857238245869436}
+  <AttackModule>k__BackingField: {fileID: 4190701609957609317}
+  <HealthCompo>k__BackingField: {fileID: 828017429998093605}
+  <FlipRenderer>k__BackingField: {fileID: 5374192534790675677}
+  <AnimCompo>k__BackingField: {fileID: 4998470444001509234}
+--- !u!114 &828017429998093605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8753213096563042245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bff17d06063f4f041948fcb6396a2ddd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::System.HealthSystem
+  defualtHealth: 100
 --- !u!1001 &3415344341905863121
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -415,7 +444,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 7572749752994910009, guid: 716ca11a8e0250645a8c6cc8fa9c4f88, type: 3}
       propertyPath: m_Name
-      value: WeaponHandler
+      value: Weapon Handler
       objectReference: {fileID: 0}
     - target: {fileID: 8987116678366184622, guid: 716ca11a8e0250645a8c6cc8fa9c4f88, type: 3}
       propertyPath: m_LocalPosition.x
@@ -462,6 +491,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 716ca11a8e0250645a8c6cc8fa9c4f88, type: 3}
+--- !u!114 &4190701609957609317 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1535130972203138740, guid: 716ca11a8e0250645a8c6cc8fa9c4f88, type: 3}
+  m_PrefabInstance: {fileID: 3415344341905863121}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0c28dfaf83533349aef3ac24a1210c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Combat.Weapon.WeaponAttackModule
 --- !u!4 &6043015505440224639 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8987116678366184622, guid: 716ca11a8e0250645a8c6cc8fa9c4f88, type: 3}
@@ -481,7 +521,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2510675483385134498, guid: dd3f32550b1213d41a25a9537e635aa8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1
+      value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 2510675483385134498, guid: dd3f32550b1213d41a25a9537e635aa8, type: 3}
       propertyPath: m_LocalPosition.z
@@ -522,7 +562,7 @@ PrefabInstance:
     - target: {fileID: 7268579761437716352, guid: dd3f32550b1213d41a25a9537e635aa8, type: 3}
       propertyPath: healthSystem
       value: 
-      objectReference: {fileID: 8204520926085633563}
+      objectReference: {fileID: 828017429998093605}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

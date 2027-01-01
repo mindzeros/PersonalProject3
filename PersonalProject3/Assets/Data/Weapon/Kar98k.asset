@@ -12,10 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e77aa576e89c99245b9540ab2e1a5648, type: 3}
   m_Name: Kar98k
   m_EditorClassIdentifier: Assembly-CSharp::Combat.WeaponSO
-  weaponId: 1
   weaponName: Kar98k
   weaponSprite: {fileID: -4440242183763085551, guid: 2d4d2979217a6d84489369261a6a2b12, type: 3}
+  shootType: 0
+  attackType: 1
+  firePos: {x: 0.809, y: 0.119, z: 0}
   damage: 90
+  attackLength: 2000
   ammo: 6
+  reserveAmmo: 18
+  maxAmmo: 6
+  velocity: 0
+  swapDelay: 0.7
   attackDelay: 2
   reloadDelay: 4
+  bulletPrefab: {fileID: 0}

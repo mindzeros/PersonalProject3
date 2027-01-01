@@ -1,14 +1,13 @@
-﻿using LiteNetLib;
+using LiteNetLib;
 using Server.Packet;
+using System;
 using UnityEngine;
 
 namespace Server
 {
     public class Client : MonoBehaviour
     {
-        private PositionPacketHandler _positionHandler;
-        private PlayerSpawnPacketHandler _playerSpawnHandler;
-        private PlayerDespawnPacketHandler _playerDespawnHandler;
+        private readonly PacketDispatcher _dispatcher = new PacketDispatcher();
 
         [SerializeField] private ClientPlayerManager playerManager;
 
@@ -23,60 +22,25 @@ namespace Server
         {
             Listener = new EventBasedNetListener();
             NetManager = new NetManager(Listener);
-            _positionHandler = new PositionPacketHandler(playerManager);
-            _playerSpawnHandler = new PlayerSpawnPacketHandler(playerManager, this);
-            _playerDespawnHandler = new PlayerDespawnPacketHandler(playerManager);
 
-            Listener.NetworkReceiveEvent += (fromPeer, dataReader, channel, deliveryMethod) =>
+            ClientPacketRoutes.Register(_dispatcher, playerManager, this, id => MyPlayerId = id);
+
+            Listener.NetworkReceiveEvent += (peer, reader, channel, deliveryMethod) =>
+            {
+                try
                 {
-                    PacketId packetId = (PacketId)dataReader.GetByte();
-
-                    switch (packetId)
-                    {
-                        case PacketId.Position:
-                            {
-                                PositionPacket packet = new PositionPacket
-                                {
-                                    PlayerId = dataReader.GetInt(),
-                                    X = dataReader.GetFloat(),
-                                    Y = dataReader.GetFloat(),
-                                    Z = dataReader.GetFloat()
-                                };
-
-                                _positionHandler.OnRecv(fromPeer, packet);
-                                break;
-                            }
-                        case PacketId.PlayerSpawn:
-                            {
-                                PlayerSpawnPacket packet = new PlayerSpawnPacket
-                                {
-                                    PlayerId = dataReader.GetInt(),
-                                    X = dataReader.GetFloat(),
-                                    Y = dataReader.GetFloat(),
-                                    Z = dataReader.GetFloat(),
-                                    IsLocalPlayer = dataReader.GetBool()
-                                };
-
-                                if (packet.IsLocalPlayer)
-                                    MyPlayerId = packet.PlayerId;
-
-                                _playerSpawnHandler.OnRecv(fromPeer, packet);
-                                break;
-                            }
-                        case PacketId.PlayerDespawn:
-                            {
-                                PlayerDespawnPacket packet = new PlayerDespawnPacket
-                                {
-                                    PlayerId = dataReader.GetInt()
-                                };
-
-                                _playerDespawnHandler.OnRecv(fromPeer, packet);
-                                break;
-                            }                                
-                    }
-
-                    dataReader.Recycle();
-                };
+                    if (!_dispatcher.Dispatch(peer, reader))
+                        Debug.LogWarning("등록되지 않은 패킷을 받았습니다.");
+                }
+                catch (Exception exception)
+                {
+                    Debug.LogException(exception);
+                }
+                finally
+                {
+                    reader.Recycle();
+                }
+            };
 
             Listener.PeerConnectedEvent += peer =>
             {
@@ -98,22 +62,11 @@ namespace Server
         private void Start()
         {
             NetManager.Start();
-            Connect();
-        }
-
-        private void Connect()
-        {
             NetManager.Connect("127.0.0.1", 9050, "SomeConnectionKey");
         }
 
-        private void Update()
-        {
-            NetManager.PollEvents();
-        }
+        private void Update() => NetManager.PollEvents();
 
-        private void OnDestroy()
-        {
-            NetManager?.Stop();
-        }
+        private void OnDestroy() => NetManager?.Stop();
     }
 }

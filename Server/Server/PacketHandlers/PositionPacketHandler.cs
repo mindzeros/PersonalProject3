@@ -1,4 +1,4 @@
-﻿using LiteNetLib;
+using LiteNetLib;
 
 namespace Server
 {
@@ -30,7 +30,7 @@ namespace Server
 
             _broadcaster.Broadcast(peer, packet, PacketId.Position, DeliveryMethod.Unreliable);
 
-            Console.WriteLine($"Player {target.PlayerId} : " + $"X={data.X}, Y={data.Y}, Z={data.Z}");
+            //Console.WriteLine($"Player {target.PlayerId} : " + $"X={data.X}, Y={data.Y}, Z={data.Z}");
         }
     }
 }

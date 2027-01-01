@@ -1,4 +1,4 @@
-﻿namespace Server
+﻿namespace Server.Packet
 {
     public class PlayerDespawnPacket
     {

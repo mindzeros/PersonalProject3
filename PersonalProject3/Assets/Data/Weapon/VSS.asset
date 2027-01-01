@@ -12,10 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e77aa576e89c99245b9540ab2e1a5648, type: 3}
   m_Name: VSS
   m_EditorClassIdentifier: Assembly-CSharp::Combat.WeaponSO
-  weaponId: 2
   weaponName: VSS
   weaponSprite: {fileID: -8040905486790382968, guid: 253b69074835d354a8e7a7b971ffcf0e, type: 3}
+  shootType: 1
+  attackType: 1
+  firePos: {x: 1.182, y: -0.016, z: 0}
   damage: 42
+  attackLength: 800
   ammo: 12
+  reserveAmmo: 44
+  maxAmmo: 12
+  velocity: 0
+  swapDelay: 0.7
   attackDelay: 1
   reloadDelay: 3
+  bulletPrefab: {fileID: 0}

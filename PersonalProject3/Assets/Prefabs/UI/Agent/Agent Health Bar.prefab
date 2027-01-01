@@ -325,6 +325,7 @@ MonoBehaviour:
   easeMode: 10
   targetUI: {fileID: 7016011512418663059}
   healthSystem: {fileID: 0}
+  maxScaleX: 2
 --- !u!210 &807431130090375617
 SortingGroup:
   m_ObjectHideFlags: 0

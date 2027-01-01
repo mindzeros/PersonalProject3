@@ -5,10 +5,10 @@ namespace Agent
 {
     public class AgentMovement : MonoBehaviour
     {
-        private float _timeAir;
-        private Vector2 _moveDir;
-        private float _jumpRequestedUntil = float.NegativeInfinity;
         private const float JumpBufferSeconds = 0.1f;
+        private float _timeAir;
+        private float _jumpRequestedUntil = float.NegativeInfinity;
+        public Vector2 MoveDir { get; private set; }
 
         [Header("Settings")]
         [SerializeField] private float speed;
@@ -24,7 +24,7 @@ namespace Agent
         {
             if (rbCompo != null)
             {
-                rbCompo.linearVelocityX = _moveDir.x * speed;
+                rbCompo.linearVelocityX = MoveDir.x * speed;
                 if (Time.time <= _jumpRequestedUntil && detectArea.IsDetected.Value)
                 {
                     rbCompo.AddForceY(jumpForce, ForceMode2D.Impulse);
@@ -38,7 +38,7 @@ namespace Agent
 
         public void SetDirX(Vector2 dir)
         {
-            _moveDir = dir;
+            MoveDir = dir;
         }
 
         public void Jump()
